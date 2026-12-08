@@ -117,6 +117,10 @@ def pick_sites(sites, limit):
     for k in FORCE_KEYS:
         s = by_key.get(k)
         if s:
+            s = dict(s)
+            # 站点选择菜单只列 searchable=1 的站点，强制打开才能被选到
+            s["searchable"] = 1
+            s.pop("indexs", None)
             forced.append(s)
             forced_keys.add(k)
     out = [s for s in out if str(s.get("key", "")) not in forced_keys]
