@@ -124,8 +124,9 @@ def pick_sites(sites, limit):
             forced.append(s)
             forced_keys.add(k)
     out = [s for s in out if str(s.get("key", "")) not in forced_keys]
-    out = forced + out
-    return out[:limit]
+    # 强制站点放到列表末尾：菜单里仍能找到，但不占用首页第一个站点（首页 Tab 由第一个站点的分类决定）
+    keep = max(0, limit - len(forced))
+    return out[:keep] + forced
 
 
 def main():
