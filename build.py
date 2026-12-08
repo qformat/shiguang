@@ -26,6 +26,10 @@ BLOCK = ["配置", "中心", "本地", "预告", "推送", "免费", "广告", "
          "教育", "课堂", "教学", "知识", "养生", "儿童", "少儿", "播客",
          "搜索", "盘搜", "觅盘", "合集", "APP", "磁力"]
 
+# 强制收录（不受 BLOCK 影响，固定排在站点列表最前面）
+# 配置中心 = 网盘扫码登录入口(csp_Config)，没有它夸克/UC/百度等网盘源无法播放
+FORCE_KEYS = ["配置中心"]
+
 # 分类配额（合计 = MAX_SITES）。顺序即挑选优先级
 QUOTA = [
     ("4K",    ["4K"]),
@@ -105,6 +109,18 @@ def pick_sites(sites, limit):
     out = []
     for cat, _ in QUOTA:
         out.extend(buckets[cat][:QUOTA_N[cat]])
+    out = out[:limit]
+
+    # 强制站点插到最前面（配置中心 = 网盘登录入口），并从后面挤掉等量站点
+    forced, forced_keys = [], set()
+    by_key = {str(s.get("key", "")): s for s in sites}
+    for k in FORCE_KEYS:
+        s = by_key.get(k)
+        if s:
+            forced.append(s)
+            forced_keys.add(k)
+    out = [s for s in out if str(s.get("key", "")) not in forced_keys]
+    out = forced + out
     return out[:limit]
 
 
