@@ -176,7 +176,7 @@ def main():
         stat[c] = stat.get(c, 0) + 1
 
     out = {
-        "spider": SPIDER_MIRROR + (";" + spider.split(";", 1)[1] if ";" in spider else ""),
+        "spider": spider,
         "wallpaper": cfg.get("wallpaper", ""),
         "logo": cfg.get("logo", ""),
         "sites": chosen,
