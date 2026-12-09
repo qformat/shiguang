@@ -38,7 +38,7 @@ OUR_SITE = {
     "name": "拾光影院",
     "type": 3,
     "api": "./drpy/drpy2.min.js",
-    "ext": "./drpy/rule_nh.js",
+    "ext": "./drpy/rule_min.js",
     "searchable": 1,
     "quickSearch": 1,
     "filterable": 0,
@@ -167,7 +167,7 @@ def main():
 
     sites = cfg.get("sites", [])
     chosen = pick_sites(sites, MAX_SITES - 1)
-    chosen = chosen + [OUR_SITE]   # 自有站点放到末尾
+    chosen = [OUR_SITE] + chosen
 
     # 统计
     stat = {}
