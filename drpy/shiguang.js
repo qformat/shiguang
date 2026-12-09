@@ -1,6 +1,6 @@
-// 拾光影院 · 自有首页（分类 + 筛选）
+// 拾光影院 · 自有首页
 // 分类：电影 / 连续剧 / 动漫 / 综艺 / 纪录片 / 短剧 / 体育
-// 筛选：类型（切换子分类）、年份、地区；年份/地区由本地多页过滤实现
+// 每个分类合并多个子分类，搜索走全站
 var rule = {
     title: '拾光影院',
     host: 'https://api.wujinapi.me',
@@ -9,127 +9,54 @@ var rule = {
     detailUrl: '/api.php/provide/vod?ac=detail&ids=fyid',
     searchable: 2,
     quickSearch: 1,
-    filterable: 1,
+    filterable: 0,
     play_parse: false,
     lazy: '',
     multi: 1,
-    timeout: 9000,
+    timeout: 8000,
     limit: 6,
     url: '/api.php/provide/vod?ac=detail&cate=fyclass&pg=fypage',
     class_name: '电影&连续剧&动漫&综艺&纪录片&短剧&体育',
-    class_url: '1&2&3&4&5&6&7',
-
-    filter_url: '/api.php/provide/vod?ac=detail&cate=fyclass&pg=fypage&t={{fl.cid}}&year={{fl.year}}&area={{fl.area}}',
-    filter: {
-        "1": [
-            { key: 'cid', name: '类型', value: [
-                { n: '全部', v: '6' }, { n: '动作', v: '6' }, { n: '喜剧', v: '7' },
-                { n: '爱情', v: '8' }, { n: '科幻', v: '9' }, { n: '恐怖', v: '10' },
-                { n: '剧情', v: '11' }, { n: '战争', v: '12' } ] },
-            { key: 'year', name: '年份', value: [
-                { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
-                { n: '2024', v: '2024' }, { n: '2023', v: '2023' }, { n: '2022', v: '2022' },
-                { n: '2021', v: '2021' }, { n: '2020', v: '2020' }, { n: '2019', v: '2019' } ] },
-            { key: 'area', name: '地区', value: [
-                { n: '全部', v: '' }, { n: '大陆', v: '大陆' }, { n: '香港', v: '香港' },
-                { n: '台湾', v: '台湾' }, { n: '美国', v: '美国' }, { n: '韩国', v: '韩国' },
-                { n: '日本', v: '日本' }, { n: '英国', v: '英国' } ] }
-        ],
-        "2": [
-            { key: 'cid', name: '类型', value: [
-                { n: '全部', v: '13' }, { n: '国产', v: '13' }, { n: '香港', v: '14' },
-                { n: '台湾', v: '15' }, { n: '美国', v: '16' }, { n: '韩国', v: '22' },
-                { n: '日本', v: '23' } ] },
-            { key: 'year', name: '年份', value: [
-                { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
-                { n: '2024', v: '2024' }, { n: '2023', v: '2023' }, { n: '2022', v: '2022' },
-                { n: '2021', v: '2021' } ] }
-        ],
-        "3": [
-            { key: 'cid', name: '类型', value: [
-                { n: '全部', v: '29' }, { n: '国产', v: '29' }, { n: '日韩', v: '30' },
-                { n: '欧美', v: '31' }, { n: '港台', v: '42' } ] },
-            { key: 'year', name: '年份', value: [
-                { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
-                { n: '2024', v: '2024' }, { n: '2023', v: '2023' }, { n: '2022', v: '2022' } ] }
-        ],
-        "4": [
-            { key: 'cid', name: '类型', value: [
-                { n: '全部', v: '25' }, { n: '大陆', v: '25' }, { n: '日韩', v: '26' },
-                { n: '港台', v: '27' }, { n: '欧美', v: '28' } ] },
-            { key: 'year', name: '年份', value: [
-                { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
-                { n: '2024', v: '2024' }, { n: '2023', v: '2023' } ] }
-        ],
-        "5": [
-            { key: 'cid', name: '类型', value: [ { n: '全部', v: '21' } ] },
-            { key: 'year', name: '年份', value: [
-                { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
-                { n: '2024', v: '2024' }, { n: '2023', v: '2023' } ] }
-        ],
-        "6": [
-            { key: 'cid', name: '类型', value: [ { n: '全部', v: '41' } ] },
-            { key: 'year', name: '年份', value: [
-                { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
-                { n: '2024', v: '2024' } ] }
-        ],
-        "7": [
-            { key: 'cid', name: '类型', value: [
-                { n: '全部', v: '38' }, { n: '综合', v: '38' }, { n: '足球', v: '45' },
-                { n: '篮球', v: '39' } ] }
-        ]
-    },
-
+    class_url: 'movie&tv&anime&variety&doc&short&sport',
     推荐: 'json:list;vod_name;vod_pic;vod_remarks;vod_id',
-
     一级: `js:
+        var MAP = {
+            movie:   [6, 7, 8, 9, 10, 11, 12, 32, 34, 35],
+            tv:      [13, 14, 15, 16, 22, 23, 24, 37],
+            anime:   [29, 30, 31, 42, 43, 53],
+            variety: [25, 26, 27, 28, 44],
+            doc:     [21],
+            short:   [41, 54, 55, 56, 57, 58, 59, 62, 63],
+            sport:   [38, 39, 45]
+        };
         function getParam(url, name) {
             var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
-            var s = url.split('?');
-            if (s.length < 2) return '';
-            var m = s[1].match(reg);
+            var m = url.split('?')[1].match(reg);
             return m ? decodeURIComponent(m[2]) : '';
         }
-        var DEF = { '1':'6', '2':'13', '3':'29', '4':'25', '5':'21', '6':'41', '7':'38' };
-        var cate = getParam(input, 'cate') || '1';
-        var pg = parseInt(getParam(input, 'pg') || '1');
-        var t = getParam(input, 't') || DEF[cate] || '6';
-        var year = getParam(input, 'year');
-        var area = getParam(input, 'area');
-        var BASE = 'https://api.wujinapi.me/api.php/provide/vod?ac=detail&t=' + t + '&pg=';
+        var cate = getParam(input, 'cate') || 'movie';
+        var pg = getParam(input, 'pg') || '1';
+        var ids = MAP[cate] || MAP.movie;
+        var BASE = 'https://api.wujinapi.me/api.php/provide/vod?ac=detail&t=';
         var out = [];
-        var seen = {};
-        function push(it) {
-            if (seen[it.vod_id]) return;
-            seen[it.vod_id] = 1;
-            out.push({ title: it.vod_name, img: it.vod_pic, desc: it.vod_remarks, url: it.vod_id });
-        }
-        function match(it) {
-            if (year && String(it.vod_year) !== year) return false;
-            if (area && String(it.vod_area).indexOf(area) < 0) return false;
-            return true;
-        }
-        try {
-            if (year || area) {
-                // 有筛选：多翻几页，本地过滤
-                for (var p = 0; p < 5; p++) {
-                    var j = JSON.parse(request(BASE + (pg + p)));
-                    var list = j.list || [];
-                    if (list.length === 0) break;
-                    for (var i = 0; i < list.length; i++) {
-                        if (match(list[i])) push(list[i]);
-                    }
-                    if (out.length >= 30) break;
-                }
-            } else {
-                var j = JSON.parse(request(BASE + pg));
+        var use = ids.slice(0, 3);
+        for (var i = 0; i < use.length; i++) {
+            try {
+                var j = JSON.parse(request(BASE + use[i] + '&pg=' + pg));
                 var list = j.list || [];
-                for (var i = 0; i < list.length; i++) push(list[i]);
-            }
-        } catch (e) { }
+                for (var k = 0; k < list.length; k++) {
+                    var it = list[k];
+                    out.push({
+                        title: it.vod_name,
+                        img: it.vod_pic,
+                        desc: it.vod_remarks,
+                        url: it.vod_id
+                    });
+                }
+            } catch (e) { }
+        }
         setResult(out);
     `,
-
     二级: `js:
         var j = JSON.parse(request(input));
         var list = j.list || [];
@@ -139,14 +66,18 @@ var rule = {
             if (VOD.vod_content) VOD.vod_content = VOD.vod_content.replace(/<[^>]*>/g, '');
         }
     `,
-
     搜索: `js:
         var d = [];
         var j = JSON.parse(request(input));
         var list = j.list || [];
         for (var i = 0; i < list.length; i++) {
             var it = list[i];
-            d.push({ title: it.vod_name, img: it.vod_pic, desc: it.vod_remarks, url: it.vod_id });
+            d.push({
+                title: it.vod_name,
+                img: it.vod_pic,
+                desc: it.vod_remarks,
+                url: it.vod_id
+            });
         }
         setResult(d);
     `
