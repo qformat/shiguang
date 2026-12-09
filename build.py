@@ -36,10 +36,11 @@ SPIDER_MIRROR = "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jar/spider.jar"
 OUR_SITE = {
     "key": "shiguang",
     "name": "拾光影院",
-    "type": 1,
-    "api": "http://127.0.0.1:8899/vod",
+    "type": 3,
+    "api": "csp_SGHome",
     "searchable": 1,
     "quickSearch": 1,
+    "filterable": 1,
 }
 
 # 分类配额（合计 = MAX_SITES）。顺序即挑选优先级
@@ -138,7 +139,8 @@ def pick_sites(sites, limit):
     out = [s for s in out if str(s.get("key", "")) not in forced_keys]
     # 强制站点放到列表末尾：菜单里仍能找到，但不占用首页第一个站点（首页 Tab 由第一个站点的分类决定）
     keep = max(0, limit - len(forced))
-    return out[:keep] + forced
+    # 强制站点紧跟首页，便于快速进入（配置中心 = 网盘登录入口）
+    return forced + out[:keep]
 
 
 def main():
