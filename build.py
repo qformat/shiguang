@@ -36,7 +36,7 @@ OUR_SITE = {
     "name": "拾光影院",
     "type": 3,
     "api": "./drpy/drpy2.min.js",
-    "ext": "./drpy/shiguang.js",
+    "ext": "./drpy/rule_nh.js",
     "searchable": 1,
     "quickSearch": 1,
     "filterable": 0,
