@@ -30,6 +30,19 @@ BLOCK = ["配置", "中心", "本地", "预告", "推送", "免费", "广告", "
 # 配置中心 = 网盘扫码登录入口(csp_Config)，没有它夸克/UC/百度等网盘源无法播放
 FORCE_KEYS = ["配置中心"]
 
+# 我们自己的首页站点（drpy 脚本），固定放第一位 —— 首页 Tab 由它的分类决定
+OUR_SITE = {
+    "key": "shiguang",
+    "name": "拾光影院",
+    "type": 3,
+    "api": "https://raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
+    "ext": "https://raw.githubusercontent.com/qformat/shiguang/main/drpy/shiguang.js",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 0,
+    "changeable": 0,
+}
+
 # 分类配额（合计 = MAX_SITES）。顺序即挑选优先级
 QUOTA = [
     ("4K",    ["4K"]),
@@ -151,7 +164,8 @@ def main():
         sys.exit(2)
 
     sites = cfg.get("sites", [])
-    chosen = pick_sites(sites, MAX_SITES)
+    chosen = pick_sites(sites, MAX_SITES - 1)
+    chosen = [OUR_SITE] + chosen
 
     # 统计
     stat = {}
