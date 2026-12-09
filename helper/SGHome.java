@@ -102,10 +102,24 @@ public class SGHome extends Spider {
         String year = extend == null ? "" : nz(extend.get("year"));
         String area = extend == null ? "" : nz(extend.get("area"));
 
-        // 只按类型筛：直接让上游返回（一次请求，最快且分页准确）
+        // 只按类型筛：直连上游，每页合并两页（40 条），并透传真实总页数
         if (cid.length() > 0 && year.length() == 0 && area.length() == 0) {
-            String body = fetch(UP + "&t=" + cid + "&pg=" + pg);
-            return wrapList(body, pg, 20);
+            int p = safeInt(pg);
+            String b1 = fetch(UP + "&t=" + cid + "&pg=" + (p * 2 - 1));
+            String b2 = fetch(UP + "&t=" + cid + "&pg=" + (p * 2));
+            java.util.List<String> items = new ArrayList<String>();
+            items.addAll(splitItems(listArray(b1)));
+            items.addAll(splitItems(listArray(b2)));
+            int upPages = intField(b1, "pagecount");
+            int upTotal = intField(b1, "total");
+            int pagecount = Math.max(1, (upPages + 1) / 2);
+            StringBuilder sb = new StringBuilder();
+            for (String it : items) {
+                if (sb.length() > 0) sb.append(",");
+                sb.append(it);
+            }
+            return "{\"code\":1,\"msg\":\"ok\",\"page\":" + p + ",\"pagecount\":" + pagecount
+                    + ",\"limit\":\"40\",\"total\":" + upTotal + ",\"list\":[" + sb + "]}";
         }
 
         List<String> items = pool(CLASSES[idx][0], cid);
@@ -247,6 +261,11 @@ public class SGHome extends Spider {
         int q2 = json.indexOf('"', q1 + 1);
         if (q2 < 0) return "";
         return json.substring(q1 + 1, q2);
+    }
+
+    private static int intField(String json, String key) {
+        String s = jsonNum(json, key);
+        try { return Integer.parseInt(s); } catch (Throwable e) { return 1; }
     }
 
     private static String jsonNum(String json, String key) {
