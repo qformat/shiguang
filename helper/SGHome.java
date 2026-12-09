@@ -102,12 +102,18 @@ public class SGHome extends Spider {
         String year = extend == null ? "" : nz(extend.get("year"));
         String area = extend == null ? "" : nz(extend.get("area"));
 
+        // 只按类型筛：直接让上游返回（一次请求，最快且分页准确）
+        if (cid.length() > 0 && year.length() == 0 && area.length() == 0) {
+            String body = fetch(UP + "&t=" + cid + "&pg=" + pg);
+            return wrapList(body, pg, 20);
+        }
+
         List<String> items = pool(CLASSES[idx][0], cid);
 
         // 内存过滤：类型已在取池时限定，这里只过滤年份/地区
         List<String> hit = new ArrayList<String>();
         for (String it : items) {
-            if (cid.length() > 0 && !cid.equals(jsonStr(it, "type_id"))) continue;
+            if (cid.length() > 0 && !cid.equals(jsonNum(it, "type_id"))) continue;
             if (year.length() > 0 && !jsonStr(it, "vod_year").startsWith(year)) continue;
             if (area.length() > 0 && jsonStr(it, "vod_area").indexOf(area) < 0) continue;
             hit.add(it);
@@ -241,6 +247,27 @@ public class SGHome extends Spider {
         int q2 = json.indexOf('"', q1 + 1);
         if (q2 < 0) return "";
         return json.substring(q1 + 1, q2);
+    }
+
+    private static String jsonNum(String json, String key) {
+        int i = json.indexOf("\"" + key + "\"");
+        if (i < 0) return "";
+        int c = json.indexOf(':', i);
+        if (c < 0) return "";
+        int k = c + 1;
+        while (k < json.length() && (json.charAt(k) == ' ' || json.charAt(k) == '"')) k++;
+        int s = k;
+        while (k < json.length() && Character.isDigit(json.charAt(k))) k++;
+        return s < k ? json.substring(s, k) : "";
+    }
+
+    /** 把上游原始 JSON 包装成本 App 需要的格式 */
+    private static String wrapList(String body, String pg, int per) {
+        String arr = listArray(body);
+        int n = splitItems(arr).size();
+        int pagecount = Math.max(1, (n + per - 1) / per);
+        return "{\"code\":1,\"msg\":\"ok\",\"page\":" + pg + ",\"pagecount\":" + pagecount
+                + ",\"limit\":\"" + per + "\",\"total\":" + n + ",\"list\":" + arr + "}";
     }
 
     private static String listArray(String json) {
