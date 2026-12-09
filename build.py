@@ -34,13 +34,13 @@ SPIDER_MIRROR = "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jar/spider.jar"
 
 # 我们自己的首页站点（drpy 脚本），固定放第一位 —— 首页 Tab 由它的分类决定
 OUR_SITE = {
-    "key": "shiguang",
+    "key": "douban",
     "name": "拾光影院",
     "type": 3,
-    "api": "csp_SGHome",
-    "searchable": 1,
-    "quickSearch": 1,
-    "filterable": 1,
+    "api": "csp_Douban",
+    "searchable": 0,
+    "changeable": 1,
+    "ext": "https://ghfast.top/https://raw.githubusercontent.com/gaotianliuyun/gao/master/json/douban.json",
 }
 
 # 分类配额（合计 = MAX_SITES）。顺序即挑选优先级
