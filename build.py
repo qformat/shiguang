@@ -34,7 +34,7 @@ SPIDER_MIRROR = "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jar/spider.jar"
 
 # 我们自己的首页站点（drpy 脚本），固定放第一位 —— 首页 Tab 由它的分类决定
 OUR_SITE = {
-    "key": "douban",
+    "key": "shiguang",
     "name": "拾光影院",
     "type": 3,
     "api": "csp_Douban",
