@@ -30,6 +30,8 @@ BLOCK = ["配置", "中心", "本地", "预告", "推送", "免费", "广告", "
 # 配置中心 = 网盘扫码登录入口(csp_Config)，没有它夸克/UC/百度等网盘源无法播放
 FORCE_KEYS = ["配置中心"]
 
+SPIDER_MIRROR = "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jar/spider.jar"
+
 # 我们自己的首页站点（drpy 脚本），固定放第一位 —— 首页 Tab 由它的分类决定
 OUR_SITE = {
     "key": "shiguang",
@@ -174,7 +176,7 @@ def main():
         stat[c] = stat.get(c, 0) + 1
 
     out = {
-        "spider": spider,
+        "spider": SPIDER_MIRROR + (";" + spider.split(";", 1)[1] if ";" in spider else ""),
         "wallpaper": cfg.get("wallpaper", ""),
         "logo": cfg.get("logo", ""),
         "sites": chosen,
