@@ -167,7 +167,7 @@ def main():
 
     sites = cfg.get("sites", [])
     chosen = pick_sites(sites, MAX_SITES - 1)
-    chosen = [OUR_SITE] + chosen
+    chosen = chosen + [OUR_SITE]   # 自有站点放到末尾
 
     # 统计
     stat = {}
