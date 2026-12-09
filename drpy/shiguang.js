@@ -17,11 +17,11 @@ var rule = {
     limit: 6,
     url: '/api.php/provide/vod?ac=detail&cate=fyclass&pg=fypage',
     class_name: '电影&连续剧&动漫&综艺&纪录片&短剧&体育',
-    class_url: 'movie&tv&anime&variety&doc&short&sport',
+    class_url: '1&2&3&4&5&6&7',
 
     filter_url: '/api.php/provide/vod?ac=detail&cate=fyclass&pg=fypage&t={{fl.cid}}&year={{fl.year}}&area={{fl.area}}',
     filter: {
-        movie: [
+        "1": [
             { key: 'cid', name: '类型', value: [
                 { n: '全部', v: '6' }, { n: '动作', v: '6' }, { n: '喜剧', v: '7' },
                 { n: '爱情', v: '8' }, { n: '科幻', v: '9' }, { n: '恐怖', v: '10' },
@@ -35,7 +35,7 @@ var rule = {
                 { n: '台湾', v: '台湾' }, { n: '美国', v: '美国' }, { n: '韩国', v: '韩国' },
                 { n: '日本', v: '日本' }, { n: '英国', v: '英国' } ] }
         ],
-        tv: [
+        "2": [
             { key: 'cid', name: '类型', value: [
                 { n: '全部', v: '13' }, { n: '国产', v: '13' }, { n: '香港', v: '14' },
                 { n: '台湾', v: '15' }, { n: '美国', v: '16' }, { n: '韩国', v: '22' },
@@ -45,7 +45,7 @@ var rule = {
                 { n: '2024', v: '2024' }, { n: '2023', v: '2023' }, { n: '2022', v: '2022' },
                 { n: '2021', v: '2021' } ] }
         ],
-        anime: [
+        "3": [
             { key: 'cid', name: '类型', value: [
                 { n: '全部', v: '29' }, { n: '国产', v: '29' }, { n: '日韩', v: '30' },
                 { n: '欧美', v: '31' }, { n: '港台', v: '42' } ] },
@@ -53,7 +53,7 @@ var rule = {
                 { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
                 { n: '2024', v: '2024' }, { n: '2023', v: '2023' }, { n: '2022', v: '2022' } ] }
         ],
-        variety: [
+        "4": [
             { key: 'cid', name: '类型', value: [
                 { n: '全部', v: '25' }, { n: '大陆', v: '25' }, { n: '日韩', v: '26' },
                 { n: '港台', v: '27' }, { n: '欧美', v: '28' } ] },
@@ -61,19 +61,19 @@ var rule = {
                 { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
                 { n: '2024', v: '2024' }, { n: '2023', v: '2023' } ] }
         ],
-        doc: [
+        "5": [
             { key: 'cid', name: '类型', value: [ { n: '全部', v: '21' } ] },
             { key: 'year', name: '年份', value: [
                 { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
                 { n: '2024', v: '2024' }, { n: '2023', v: '2023' } ] }
         ],
-        short: [
+        "6": [
             { key: 'cid', name: '类型', value: [ { n: '全部', v: '41' } ] },
             { key: 'year', name: '年份', value: [
                 { n: '全部', v: '' }, { n: '2026', v: '2026' }, { n: '2025', v: '2025' },
                 { n: '2024', v: '2024' } ] }
         ],
-        sport: [
+        "7": [
             { key: 'cid', name: '类型', value: [
                 { n: '全部', v: '38' }, { n: '综合', v: '38' }, { n: '足球', v: '45' },
                 { n: '篮球', v: '39' } ] }
@@ -90,8 +90,8 @@ var rule = {
             var m = s[1].match(reg);
             return m ? decodeURIComponent(m[2]) : '';
         }
-        var DEF = { movie:'6', tv:'13', anime:'29', variety:'25', doc:'21', short:'41', sport:'38' };
-        var cate = getParam(input, 'cate') || 'movie';
+        var DEF = { '1':'6', '2':'13', '3':'29', '4':'25', '5':'21', '6':'41', '7':'38' };
+        var cate = getParam(input, 'cate') || '1';
         var pg = parseInt(getParam(input, 'pg') || '1');
         var t = getParam(input, 't') || DEF[cate] || '6';
         var year = getParam(input, 'year');
