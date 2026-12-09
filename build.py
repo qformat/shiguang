@@ -36,13 +36,10 @@ SPIDER_MIRROR = "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jar/spider.jar"
 OUR_SITE = {
     "key": "shiguang",
     "name": "拾光影院",
-    "type": 3,
-    "api": "./drpy/drpy2.min.js",
-    "ext": "./drpy/shiguang.js",
+    "type": 1,
+    "api": "http://127.0.0.1:8899/vod",
     "searchable": 1,
     "quickSearch": 1,
-    "filterable": 0,
-    "changeable": 0,
 }
 
 # 分类配额（合计 = MAX_SITES）。顺序即挑选优先级
