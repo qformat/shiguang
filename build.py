@@ -175,7 +175,7 @@ def main():
         stat[c] = stat.get(c, 0) + 1
 
     out = {
-        "spider": spider,
+        "spider": "https://ghfast.top/" + spider,
         "wallpaper": cfg.get("wallpaper", ""),
         "logo": cfg.get("logo", ""),
         "sites": chosen,
